@@ -115,3 +115,5 @@ pre{white-space:pre-wrap;color:#cbd6eb;font-size:13px}
 .call-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .emg-signs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .emg-signs button{border-color:#d79a2b;background:#33270f;color:#ffe2b0;text-align:left}
+.camera-window{width:min(720px,94vw)}.camera-window video,.camera-window canvas{width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:#000;margin:8px 0}
+.camera-window [hidden]{display:none}

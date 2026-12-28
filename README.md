@@ -41,7 +41,7 @@ The trained models are in `models/`. Three large training files are not in this 
 
 ## Deploy on Render
 
-`render.yaml` holds the settings. In Render choose **New > Blueprint** and select this repository. On the free plan the app sleeps when nobody uses it, and the chat history is cleared when it restarts. Reading text from photos needs Tesseract OCR, which is not installed there.
+`render.yaml` holds the settings. In Render choose **New > Blueprint** and select this repository. On the free plan the app sleeps when nobody uses it, and the chat history is cleared when it restarts. Text in photos is read inside the browser (Tesseract.js, in `app/static/ocr/`), because the server has no OCR program. Scanned PDFs are not read there.
 
 ## Team
 

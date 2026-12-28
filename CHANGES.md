@@ -169,3 +169,7 @@ first-aid hints need a clinician's check.
 ## Version 8.1: hospital search on an online server
 - Free map servers limit each internet address, and an online host shares its address with other apps. Online, the user's own browser
   now asks OpenStreetMap first and the Flask server is the backup. On the project computer the server still asks first.
+
+## Version 8.2: camera and photo reading
+- "Open camera" opens the webcam in a window on a computer (take, check, take again, use). A phone still opens its own camera app.
+- When the server has no Tesseract, the browser reads the photo (Tesseract.js, included in app/static/ocr). Large photos are made smaller first.

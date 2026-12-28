@@ -79,19 +79,16 @@
                 Analyze file
             </button>
 
-            <label class="camera-label" data-i18n="takePhoto">
-                📷 Take photo
-                <input id="cameraFile" type="file" accept="image/*"
-                    capture="environment" hidden onchange="uploadCameraPhoto()">
-            </label>
+            <span class="camera-label" data-i18n="takePhoto">📷 Take photo</span>
+            <input id="cameraFile" type="file" accept="image/*"
+                capture="environment" hidden onchange="uploadCameraPhoto()">
 
-            <button onclick="document.getElementById('cameraFile').click()"
+            <button onclick="openCamera()"
                 data-i18n="openCamera">Open camera</button>
         </div>
 
         <p class="hint" data-i18n="cameraHint">
-            Camera capture availability depends on your device and browser.
-            On a laptop, choose a webcam/camera option if offered.
+            Allow the camera when the browser asks. Hold the report flat in good light. English printed text works best.
         </p>
     </section>
 
@@ -120,6 +117,7 @@
 </main>
 
 <script src="/static/emergency.js?v={{ version }}"></script>
+<script src="/static/camera.js?v={{ version }}"></script>
 <script src="/static/app.js?v={{ version }}"></script>
 </body>
 </html>

@@ -36,7 +36,23 @@ function renderSummary(s){
 }
 async function uploadFile(){const i=document.getElementById("file");if(!i.files.length)return alert("Choose a file first.");await sendUpload(i.files[0]);i.value="";}
 async function uploadCameraPhoto(){const i=document.getElementById("cameraFile");if(i.files.length)await sendUpload(i.files[0]);i.value="";}
-async function sendUpload(file){const fd=new FormData();fd.append("file",file,file.name||"camera-photo.jpg");try{const r=await fetch("/api/upload",{method:"POST",body:fd}),d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");const text=`File: ${d.filename||file.name}\n\nExtracted text:\n${d.extracted_text||"No readable text was extracted."}\n\nPrecautions:\n• ${(d.precautions||[]).join("\n• ")}`;addMessage(text,"bot");lastResponse=text;await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Uploaded file analysis: "+(d.extracted_text||"No readable text extracted")+". Precautions: "+(d.precautions||[]).join("; "),language:document.getElementById("language").value,session_id:medassistSessionId})});if(d.warning)addMessage("Note: "+d.warning,"bot");loadHistory();}catch(e){addMessage("Upload error: "+e.message,"bot");}}
+async function postFile(file){
+ const fd=new FormData();fd.append("file",file,file.name||"camera-photo.jpg");
+ const r=await fetch("/api/upload",{method:"POST",body:fd});
+ if(r.status===413)throw Error("The file is larger than 10 MB.");
+ const d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");
+ return d;
+}
+async function analyseFile(original){
+ const file=await smallerPhoto(original);
+ let d=await postFile(file);
+ if(d.ocr_missing&&isPhoto(file)){          // no OCR program on the server: read the photo in this browser
+  try{const text=await readPhotoHere(file);if(text)d=await postFile(new File([text],"photo.txt",{type:"text/plain"}));else d.warning="No readable text was found in the photo. Try a sharp, straight, well-lit photo.";}
+  catch(e){console.warn("OCR in the browser failed",e);}
+ }
+ return {...d,filename:original.name||d.filename};
+}
+async function sendUpload(file){if(isPhoto(file))addMessage(ui("readingPhoto"),"bot");try{const d=await analyseFile(file);const text=`File: ${d.filename||file.name}\n\nExtracted text:\n${d.extracted_text||"No readable text was extracted."}\n\nPrecautions:\n• ${(d.precautions||[]).join("\n• ")}`;addMessage(text,"bot");lastResponse=text;await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Uploaded file analysis: "+(d.extracted_text||"No readable text extracted")+". Precautions: "+(d.precautions||[]).join("; "),language:document.getElementById("language").value,session_id:medassistSessionId})});if(d.warning)addMessage("Note: "+d.warning,"bot");loadHistory();}catch(e){addMessage("Upload error: "+e.message,"bot");}}
 function startVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert("Voice input is not supported by this browser. Try the latest Chrome or Edge.");return;}
@@ -100,7 +116,19 @@ const uiTranslations = {
     analyzeFile: "Analyze file",
     takePhoto: "📷 Take photo",
     openCamera: "Open camera",
-    cameraHint: "Camera capture availability depends on your device and browser. On a laptop, choose a webcam/camera option if offered.",
+    cameraHint: "Allow the camera when the browser asks. Hold the report flat in good light. English printed text works best.",
+    cameraStarting: "Starting the camera. Choose Allow if the browser asks.",
+    cameraHold: "Hold the report flat and close to the camera, in good light.",
+    cameraCheck: "Can you read the text clearly? If not, take it again.",
+    cameraTake: "📸 Take photo",
+    cameraAgain: "Take again",
+    cameraUse: "Use this photo",
+    cameraPick: "Choose a photo",
+    cameraClose: "Close",
+    cameraDenied: "The camera is blocked. Click the icon beside the web address, allow the camera, and try again.",
+    cameraBusy: "Another app is using the camera. Close it and try again.",
+    cameraNone: "No camera was found. You can choose a saved photo.",
+    readingPhoto: "Reading the photo. This can take a minute the first time.",
     analysisTitle: "AI Analysis",
     summaryTitle: "Conversation Summary",
     safetyTitle: "⚠ Safety",
@@ -133,7 +161,19 @@ const uiTranslations = {
     analyzeFile: "ಫೈಲ್ ವಿಶ್ಲೇಷಿಸಿ",
     takePhoto: "📷 ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ",
     openCamera: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ",
-    cameraHint: "ಕ್ಯಾಮೆರಾ ಸೌಲಭ್ಯವು ನಿಮ್ಮ ಸಾಧನ ಮತ್ತು ಬ್ರೌಸರ್ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ.",
+    cameraHint: "ಬ್ರೌಸರ್ ಕೇಳಿದಾಗ ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ನೀಡಿ. ವರದಿಯನ್ನು ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ ನೇರವಾಗಿ ಹಿಡಿಯಿರಿ. ಮುದ್ರಿತ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯ ಉತ್ತಮವಾಗಿ ಓದಲ್ಪಡುತ್ತದೆ.",
+    cameraStarting: "ಕ್ಯಾಮೆರಾ ತೆರೆಯುತ್ತಿದೆ. ಬ್ರೌಸರ್ ಕೇಳಿದರೆ ಅನುಮತಿ ನೀಡಿ.",
+    cameraHold: "ವರದಿಯನ್ನು ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಹತ್ತಿರ ನೇರವಾಗಿ ಹಿಡಿಯಿರಿ.",
+    cameraCheck: "ಪಠ್ಯ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತಿದೆಯೇ? ಇಲ್ಲದಿದ್ದರೆ ಮತ್ತೆ ತೆಗೆಯಿರಿ.",
+    cameraTake: "📸 ಫೋಟೋ ತೆಗೆಯಿರಿ",
+    cameraAgain: "ಮತ್ತೆ ತೆಗೆಯಿರಿ",
+    cameraUse: "ಈ ಫೋಟೋ ಬಳಸಿ",
+    cameraPick: "ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ",
+    cameraClose: "ಮುಚ್ಚಿ",
+    cameraDenied: "ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ಇಲ್ಲ. ವೆಬ್ ವಿಳಾಸದ ಪಕ್ಕದ ಚಿಹ್ನೆ ಒತ್ತಿ, ಅನುಮತಿ ನೀಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    cameraBusy: "ಬೇರೆ ಆ್ಯಪ್ ಕ್ಯಾಮೆರಾ ಬಳಸುತ್ತಿದೆ. ಅದನ್ನು ಮುಚ್ಚಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    cameraNone: "ಕ್ಯಾಮೆರಾ ಸಿಗಲಿಲ್ಲ. ಉಳಿಸಿದ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಬಹುದು.",
+    readingPhoto: "ಫೋಟೋ ಓದಲಾಗುತ್ತಿದೆ. ಮೊದಲ ಬಾರಿ ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು.",
     analysisTitle: "AI ವಿಶ್ಲೇಷಣೆ",
     summaryTitle: "ಸಂಭಾಷಣೆಯ ಸಾರಾಂಶ",
     safetyTitle: "⚠ ಸುರಕ್ಷತೆ",
@@ -166,7 +206,19 @@ const uiTranslations = {
     analyzeFile: "फ़ाइल का विश्लेषण करें",
     takePhoto: "📷 फोटो लें",
     openCamera: "कैमरा खोलें",
-    cameraHint: "कैमरा उपलब्धता आपके डिवाइस और ब्राउज़र पर निर्भर करती है।",
+    cameraHint: "ब्राउज़र पूछे तो कैमरे की अनुमति दें। रिपोर्ट को अच्छी रोशनी में सीधा पकड़ें। छपा हुआ अंग्रेज़ी पाठ सबसे अच्छा पढ़ा जाता है।",
+    cameraStarting: "कैमरा खुल रहा है। ब्राउज़र पूछे तो अनुमति दें।",
+    cameraHold: "रिपोर्ट को अच्छी रोशनी में कैमरे के पास सीधा पकड़ें।",
+    cameraCheck: "क्या पाठ साफ़ दिख रहा है? नहीं तो फिर से फ़ोटो लें।",
+    cameraTake: "📸 फ़ोटो लें",
+    cameraAgain: "फिर से लें",
+    cameraUse: "यह फ़ोटो इस्तेमाल करें",
+    cameraPick: "फ़ोटो चुनें",
+    cameraClose: "बंद करें",
+    cameraDenied: "कैमरे की अनुमति नहीं है। वेब पते के पास वाले चिह्न पर क्लिक करके अनुमति दें और फिर कोशिश करें।",
+    cameraBusy: "कोई और ऐप कैमरा इस्तेमाल कर रहा है। उसे बंद करके फिर कोशिश करें।",
+    cameraNone: "कैमरा नहीं मिला। आप सहेजी हुई फ़ोटो चुन सकते हैं।",
+    readingPhoto: "फ़ोटो पढ़ी जा रही है। पहली बार एक मिनट लग सकता है।",
     analysisTitle: "AI विश्लेषण",
     summaryTitle: "बातचीत का सारांश",
     safetyTitle: "⚠ सुरक्षा",

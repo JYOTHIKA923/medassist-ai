@@ -855,7 +855,7 @@ class MedAssistEngine:
         return precautions
 
     def analyze_upload(self, path: Path):
-        ext = path.suffix.lower(); text = ""; warning = ""
+        ext = path.suffix.lower(); text = ""; warning = ""; ocr_missing = False
         if ext == ".pdf":
             try:
                 from pypdf import PdfReader
@@ -885,6 +885,7 @@ class MedAssistEngine:
                 with Image.open(path) as img:
                     text = self._ocr_image(img)
             except Exception as e:
+                ocr_missing = type(e).__name__ == "TesseractNotFoundError"      # the page then reads the photo itself, see camera.js
                 warning = "Could not OCR this image. Install Tesseract OCR for Windows, then restart the terminal. " + str(e)
         extracted = text.strip()[:20000]
         if not extracted:
@@ -893,7 +894,7 @@ class MedAssistEngine:
         else:
             precautions = self._report_precautions(extracted)
         return {"filename": path.name, "extracted_text": extracted or "No readable text was extracted.",
-                "warning": warning, "precautions": precautions}
+                "warning": warning, "precautions": precautions, "ocr_missing": ocr_missing}
 
     @property
     def dataset_report(self):

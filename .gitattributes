@@ -1,3 +1,4 @@
 *.csv -text
 *.joblib binary
 *.ttf binary
+app/static/ocr/** -text
