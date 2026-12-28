@@ -318,7 +318,8 @@ def _overpass(lat, lon, radius_km, deadline):
             if data.get("remark") and not data.get("elements"):
                 continue
             return data["elements"]
-        except (OSError, ValueError, KeyError, AttributeError):
+        except (OSError, ValueError, KeyError, AttributeError) as exc:
+            print(f"Map server {urllib.parse.urlsplit(url).hostname} did not answer: {exc}", flush=True)     # no location in the log
             continue
     raise MapServiceError("map service unavailable")
 
@@ -353,6 +354,11 @@ def _clean(elements, lat, lon, lang):
             continue
         unique.append(h)
     return unique
+
+
+def hospitals_from_browser(elements, lat, lon, radius_km, lang="en"):
+    """The browser asked the map itself (see emergency.js); filter and sort its answer in the same way as ours."""
+    return {"hospitals": _clean(elements, lat, lon, lang)[:KEEP], "radius_km": radius_km}
 
 
 def find_hospitals(lat, lon, lang="en"):

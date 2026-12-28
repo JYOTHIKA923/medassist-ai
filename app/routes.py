@@ -6,7 +6,7 @@ from flask import Response, g, render_template, request, jsonify, send_file
 from werkzeug.utils import secure_filename
 from io import BytesIO
 from .services.chat_pdf import build_chat_pdf
-from .services.emergency import find_hospitals, qr_svg, MapServiceError
+from .services.emergency import find_hospitals, hospitals_from_browser, qr_svg, MapServiceError
 
 ALLOWED = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".txt", ".csv"}
 
@@ -92,8 +92,14 @@ def register_routes(app, engine):
         if not (-90 <= lat <= 90 and -180 <= lon <= 180):
             return jsonify({"error": "Location is not valid."}), 400
         language = data.get("language")
+        language = language if language in ("en", "kn", "hi") else "en"
+        if "elements" in data:
+            try:
+                return jsonify(hospitals_from_browser(data["elements"], lat, lon, int(data["radius_km"]), language))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                return jsonify({"error": "The map answer is not valid."}), 400
         try:
-            return jsonify(find_hospitals(lat, lon, language if language in ("en", "kn", "hi") else "en"))
+            return jsonify(find_hospitals(lat, lon, language))
         except MapServiceError:
             return jsonify({"error": "The map service is busy or offline."}), 503
 

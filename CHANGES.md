@@ -165,3 +165,7 @@ first-aid hints need a clinician's check.
 
 ## Report support
 - evaluate_queries.py (new): the 80 new messages and 750 typing mistakes used in Table 6.2 of the project report. The program itself is unchanged.
+
+## Version 8.1: hospital search on an online server
+- Free map servers limit each internet address, and an online host shares its address with other apps. Online, the user's own browser
+  now asks OpenStreetMap first and the Flask server is the backup. On the project computer the server still asks first.

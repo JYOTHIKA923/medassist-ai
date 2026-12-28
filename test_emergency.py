@@ -94,6 +94,9 @@ if __name__ == "__main__":
     check("search widens when nothing is close", d["radius_km"] == 40 and len(d["hospitals"]) == 2)
     MODE["now"] = "empty"; code, d = find()
     check("no hospital on the map", code == 200 and d["hospitals"] == [])
+    r = web.post("/api/hospitals", json={"lat": HERE[0], "lon": HERE[1], "radius_km": 5, "elements": NEAR})
+    check("answer fetched by the browser is filtered the same way", [h["name"] for h in r.get_json()["hospitals"]] == names)
+    check("bad browser answers are refused", all(web.post("/api/hospitals", json={"lat": 1, "lon": 1, "radius_km": 5, "elements": bad}).status_code == 400 for bad in (5, ["x"], [{"lat": "a", "lon": None}])))
     for mode in ("down", "timeout"):
         MODE["now"] = mode
         check("map service " + mode + " -> fallback", find()[0] == 503)

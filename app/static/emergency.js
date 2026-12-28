@@ -54,6 +54,45 @@ function addEmergencyCard(card){
 function getPosition(){
   return new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,timeout:15000,maximumAge:0}));
 }
+// Free map servers limit every internet address. An online host shares its address with many other apps and is often
+// refused, so there the user's own browser asks the map first. On the project computer the Flask server asks first.
+const MAP_SERVERS=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+async function hospitalApi(data){
+  const r=await fetch("/api/hospitals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  if(!r.ok)throw Error("map");
+  return r.json();
+}
+async function askMap(where,km,end){
+  const q=`[out:json][timeout:10];nwr["amenity"="hospital"](around:${km*1000},${where.lat.toFixed(5)},${where.lon.toFixed(5)});out center;`;
+  for(const url of MAP_SERVERS){
+    const left=end-Date.now();
+    if(left<1000)break;
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),Math.min(9000,left));
+    try{
+      const r=await fetch(url,{method:"POST",body:new URLSearchParams({data:q}),signal:stop.signal});
+      if(!r.ok)continue;
+      const d=await r.json();
+      if(!Array.isArray(d.elements)||(d.remark&&!d.elements.length))continue;
+      return d.elements;
+    }catch(e){}finally{clearTimeout(timer);}
+  }
+  throw Error("map");
+}
+async function hospitalsFromBrowser(where){
+  const end=Date.now()+20000;
+  let best=null;
+  for(const km of [5,15,40]){
+    try{best=await hospitalApi({...where,radius_km:km,elements:await askMap(where,km,end)});}
+    catch(e){if(best?.hospitals.length)break;throw e;}
+    if(best.hospitals.length>=3)break;
+  }
+  return best;
+}
+async function searchHospitals(where){
+  const ways=[hospitalApi,hospitalsFromBrowser];
+  if(!["localhost","127.0.0.1"].includes(location.hostname))ways.reverse();
+  try{return await ways[0](where);}catch(e){return ways[1](where);}
+}
 async function findHospitals(card,btn,out){
   const t=card.text,chat=document.getElementById("chat");
   const say=(text,manual)=>{
@@ -71,10 +110,7 @@ async function findHospitals(card,btn,out){
     say(t.searching);
     let d;
     try{
-      const r=await fetch("/api/hospitals",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({lat:pos.coords.latitude,lon:pos.coords.longitude,language:card.language})});
-      if(!r.ok)throw Error();
-      d=await r.json();
+      d=await searchHospitals({lat:pos.coords.latitude,lon:pos.coords.longitude,language:card.language});
     }catch(e){return say(t.failed,true);}
     if(!d.hospitals.length)return say(t.none.replace("{km}",d.radius_km),true);
     out.replaceChildren(emgEl("h4","",t.found));
