@@ -1,0 +1,15 @@
+Flask==3.1.2
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.8.0
+joblib==1.5.2
+openpyxl==3.1.5
+xlrd==2.0.1
+pypdf==6.1.0
+Pillow==11.3.0
+pytesseract==0.3.13
+langdetect==1.0.9
+PyMuPDF==1.26.5
+reportlab==4.4.4
+cryptography>=42
+gunicorn==23.0.0; sys_platform != "win32"

@@ -1,0 +1,18 @@
+rule_id,level,all_of
+R001,,severe breathing difficulty|severe breathing problem|severe difficulty breathing|gasping|gasping for breath|unable to speak in sentences|cannot speak in sentences|cant speak in sentences|ತೀವ್ರ ಉಸಿರಾಟದ ತೊಂದರೆ|सांस लेने में बहुत दिक्कत
+R002,,pain spreading|pain is spreading|pain going|pain radiating & arm|left arm|jaw|shoulder & chest|pain spreading to my arm|pain spreading to my left arm|jaw|sweating|nausea
+R003,,confusion|confused|disoriented|ಗೊಂದಲ|भ्रम & rapid breathing|fast breathing|breathing fast|breathing rapidly|low blood pressure|low bp|weak pulse|low urine|low urine output|less urine|not passing urine|no urine|skin is blue|blue skin|pale skin|skin is pale|mottled skin|ವೇಗದ ಉಸಿರಾಟ|तेज सांस|तेज़ सांस
+R004,,malaria|ಮಲೇರಿಯಾ|मलेरिया & unconscious|unconsciousness|impaired consciousness|very drowsy|confusion|confused|seizure|seizures|convulsion|convulsions|difficulty breathing|dark urine|bloody urine|blood in urine|black urine|jaundice|yellow eyes|bleeding|ಪ್ರಜ್ಞೆ|ಕಾಮಾಲೆ|ರಕ್ತಸ್ರಾವ|बेहोश|पीलिया|खून
+R005,,dengue|ಡೆಂಗ್ಯೂ|ಡೆಂಗ್ಯು|ಡೆಂಗಿ|डेंगू|डेंगु & severe abdominal pain|severe stomach pain|severe belly pain|persistent vomiting|continuous vomiting|vomiting continuously|vomiting again and again|rapid breathing|fast breathing|bleeding|cold skin|pale skin|marked weakness|extreme weakness|very weak|restless|ರಕ್ತಸ್ರಾವ|ತೀವ್ರ ಹೊಟ್ಟೆ ನೋವು|खून|तेज पेट दर्द
+R006,,severe dehydration|severely dehydrated|ತೀವ್ರ ನಿರ್ಜಲೀಕರಣ|गंभीर निर्जलीकरण
+R006,,diarrhoea|diarrhea|loose motion|loose motions|vomiting|dehydration|dehydrated|ಭೇದಿ|ವಾಂತಿ|दस्त|उल्टी & unable to drink|cannot drink|cant drink|not able to drink|sunken eyes|eyes are sunken|lethargy|lethargic|very drowsy|unconscious|shock|not passing urine|no urine|ಪ್ರಜ್ಞೆ|बेहोश
+R007,,bpcrisis|very high blood pressure|very high bp & headache|chest pain|difficulty breathing|shortness of breath|breathless|confusion|confused|vision|blurred|blurry|weakness|numbness|ತಲೆನೋವು|ಎದೆ ನೋವು|ಮಂಜು|सिरदर्द|सिर दर्द|सीने में दर्द|धुंधला
+R007,URGENT,bpcrisis
+R008,,shingles|herpes zoster & eye|eyes|eyelid|eyelids
+R009,,cough|coughing|ಕೆಮ್ಮು|खांसी|खाँसी & prolonged|persistent|chronic|long time|weeks|month|months|ವಾರ|ತಿಂಗಳ|हफ्ते|हफ़्ते|महीने & weight loss|losing weight|lost weight|weakness|weak|night sweats|sweating at night|fever|ತೂಕ|ಜ್ವರ|वजन|वज़न|बुखार
+R010,EMERGENCY,asthma|asthma attack|ಅಸ್ತಮಾ|अस्थमा|दमा & asthma attack|attack|worsening|worse|worsened|becoming severe|became severe|very severe|very bad|at rest|inhaler is not working|inhaler not working|inhaler not helping|inhaler does not work|ತೀವ್ರ|गंभीर|बढ़ गया
+R010,EMERGENCY,wheezing|wheeze & severe|worsening|worse|at rest|very bad
+R011,,child|baby|infant|newborn|toddler|kid|son|daughter|ಮಗು|ಮಗುವಿಗೆ|बच्चे|बच्चा|बच्ची & pneumonia|cough|difficulty breathing|fast breathing|ನ್ಯುಮೋನಿಯಾ|ಕೆಮ್ಮು|निमोनिया|खांसी|खाँसी & unable to drink|unable to feed|cannot drink|cant drink|cannot feed|cant feed|not feeding|not drinking|not able to drink|not able to feed|refusing to feed|refusing milk|unconscious|unconsciousness|very drowsy|convulsion|convulsions|seizure|seizures|fits|ಹಾಲು ಕುಡಿಯುತ್ತಿಲ್ಲ|ಪ್ರಜ್ಞೆ|दूध नहीं पी|बेहोश
+R012,,covid 19|covid|corona|coronavirus|ಕೋವಿಡ್|ಕೊರೊನಾ|कोविड|कोरोना & difficulty breathing|severe breathing difficulty|cannot breathe|cant breathe|unable to speak|cannot speak|cant speak|respiratory distress|blue lips|lips are blue|confusion|ಉಸಿರಾಟದ ತೊಂದರೆ|सांस लेने में दिक्कत
+R002,,chest burning|burning in chest|burning in my chest|chest burn|ಎದೆ ಉರಿ|सीने में जलन & sweating|sweat|left arm|jaw|ಬೆವರು|पसीना
+R001,,not responding|is not responding & breathing|breath|pulse

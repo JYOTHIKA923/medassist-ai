@@ -1,0 +1,68 @@
+sentence_id,text,entity,entity_type,start_char,end_char,data_note
+1,"I have fever and severe headache, and I am worried about dengue.",fever,SYMPTOM,7,12,synthetic example; grounded in WHO fact sheets
+1,"I have fever and severe headache, and I am worried about dengue.",severe headache,SYMPTOM,17,32,synthetic example; grounded in WHO fact sheets
+1,"I have fever and severe headache, and I am worried about dengue.",dengue,DISEASE,57,63,synthetic example; grounded in WHO fact sheets
+2,My dengue symptoms include pain behind my eyes and muscle pain.,dengue,DISEASE,3,9,synthetic example; grounded in WHO fact sheets
+2,My dengue symptoms include pain behind my eyes and muscle pain.,pain behind my eyes,SYMPTOM,27,46,synthetic example; grounded in WHO fact sheets
+2,My dengue symptoms include pain behind my eyes and muscle pain.,muscle pain,SYMPTOM,51,62,synthetic example; grounded in WHO fact sheets
+3,"I have malaria with fever, chills and headache.",malaria,DISEASE,7,14,synthetic example; grounded in WHO fact sheets
+3,"I have malaria with fever, chills and headache.",fever,SYMPTOM,20,25,synthetic example; grounded in WHO fact sheets
+3,"I have malaria with fever, chills and headache.",chills,SYMPTOM,27,33,synthetic example; grounded in WHO fact sheets
+3,"I have malaria with fever, chills and headache.",headache,SYMPTOM,38,46,synthetic example; grounded in WHO fact sheets
+4,The patient has tuberculosis and a prolonged cough with night sweats.,tuberculosis,DISEASE,16,28,synthetic example; grounded in WHO fact sheets
+4,The patient has tuberculosis and a prolonged cough with night sweats.,prolonged cough,SYMPTOM,35,50,synthetic example; grounded in WHO fact sheets
+4,The patient has tuberculosis and a prolonged cough with night sweats.,night sweats,SYMPTOM,56,68,synthetic example; grounded in WHO fact sheets
+5,I have diabetes and I feel very thirsty and tired.,diabetes,DISEASE,7,15,synthetic example; grounded in WHO fact sheets
+5,I have diabetes and I feel very thirsty and tired.,very thirsty,SYMPTOM,27,39,synthetic example; grounded in WHO fact sheets
+5,I have diabetes and I feel very thirsty and tired.,tired,SYMPTOM,44,49,synthetic example; grounded in WHO fact sheets
+6,My blood pressure is high and I have severe headache and blurred vision.,high,SYMPTOM,21,25,synthetic example; grounded in WHO fact sheets
+6,My blood pressure is high and I have severe headache and blurred vision.,severe headache,SYMPTOM,37,52,synthetic example; grounded in WHO fact sheets
+6,My blood pressure is high and I have severe headache and blurred vision.,blurred vision,SYMPTOM,57,71,synthetic example; grounded in WHO fact sheets
+7,I have chest pressure spreading to my left arm.,chest pressure,SYMPTOM,7,21,synthetic example; grounded in WHO fact sheets
+7,I have chest pressure spreading to my left arm.,left arm,BODY_PART,38,46,synthetic example; grounded in WHO fact sheets
+8,The person may be having a heart attack because of chest pressure and sweating.,heart attack,DISEASE,27,39,synthetic example; grounded in WHO fact sheets
+8,The person may be having a heart attack because of chest pressure and sweating.,chest pressure,SYMPTOM,51,65,synthetic example; grounded in WHO fact sheets
+8,The person may be having a heart attack because of chest pressure and sweating.,sweating,SYMPTOM,70,78,synthetic example; grounded in WHO fact sheets
+9,I have asthma with wheezing and shortness of breath.,asthma,DISEASE,7,13,synthetic example; grounded in WHO fact sheets
+9,I have asthma with wheezing and shortness of breath.,wheezing,SYMPTOM,19,27,synthetic example; grounded in WHO fact sheets
+9,I have asthma with wheezing and shortness of breath.,shortness of breath,SYMPTOM,32,51,synthetic example; grounded in WHO fact sheets
+10,My doctor prescribed salbutamol for asthma.,salbutamol,MEDICATION,21,31,synthetic example; grounded in WHO fact sheets
+10,My doctor prescribed salbutamol for asthma.,asthma,DISEASE,36,42,synthetic example; grounded in WHO fact sheets
+11,Beclometasone is one of the inhaled medicines mentioned for asthma.,Beclometasone,MEDICATION,0,13,synthetic example; grounded in WHO fact sheets
+11,Beclometasone is one of the inhaled medicines mentioned for asthma.,asthma,DISEASE,60,66,synthetic example; grounded in WHO fact sheets
+12,I have diarrhoea and I am very thirsty.,diarrhoea,DISEASE,7,16,synthetic example; grounded in WHO fact sheets
+12,I have diarrhoea and I am very thirsty.,very thirsty,SYMPTOM,26,38,synthetic example; grounded in WHO fact sheets
+13,The child has diarrhoea and signs of dehydration.,diarrhoea,DISEASE,14,23,synthetic example; grounded in WHO fact sheets
+13,The child has diarrhoea and signs of dehydration.,dehydration,SYMPTOM,37,48,synthetic example; grounded in WHO fact sheets
+14,Can ORS help with diarrhoea?,ORS,MEDICATION,4,7,synthetic example; grounded in WHO fact sheets
+14,Can ORS help with diarrhoea?,diarrhoea,DISEASE,18,27,synthetic example; grounded in WHO fact sheets
+15,The doctor advised zinc for the child's diarrhoea.,zinc,MEDICATION,19,23,synthetic example; grounded in WHO fact sheets
+15,The doctor advised zinc for the child's diarrhoea.,diarrhoea,DISEASE,40,49,synthetic example; grounded in WHO fact sheets
+16,I have COVID-19 with fever and sore throat.,COVID-19,DISEASE,7,15,synthetic example; grounded in WHO fact sheets
+16,I have COVID-19 with fever and sore throat.,fever,SYMPTOM,21,26,synthetic example; grounded in WHO fact sheets
+16,I have COVID-19 with fever and sore throat.,sore throat,SYMPTOM,31,42,synthetic example; grounded in WHO fact sheets
+17,I am having difficulty breathing with COVID-19.,difficulty breathing,SYMPTOM,12,32,synthetic example; grounded in WHO fact sheets
+17,I am having difficulty breathing with COVID-19.,COVID-19,DISEASE,38,46,synthetic example; grounded in WHO fact sheets
+18,I have shingles and a painful rash on one side of my body.,shingles,DISEASE,7,15,synthetic example; grounded in WHO fact sheets
+18,I have shingles and a painful rash on one side of my body.,painful rash,SYMPTOM,22,34,synthetic example; grounded in WHO fact sheets
+19,The shingles rash is near my eye.,shingles,DISEASE,4,12,synthetic example; grounded in WHO fact sheets
+19,The shingles rash is near my eye.,rash,SYMPTOM,13,17,synthetic example; grounded in WHO fact sheets
+19,The shingles rash is near my eye.,eye,BODY_PART,29,32,synthetic example; grounded in WHO fact sheets
+20,I have sepsis symptoms such as confusion and rapid breathing.,sepsis,DISEASE,7,13,synthetic example; grounded in WHO fact sheets
+20,I have sepsis symptoms such as confusion and rapid breathing.,confusion,SYMPTOM,31,40,synthetic example; grounded in WHO fact sheets
+20,I have sepsis symptoms such as confusion and rapid breathing.,rapid breathing,SYMPTOM,45,60,synthetic example; grounded in WHO fact sheets
+21,The patient has low urine output and confusion.,low urine output,SYMPTOM,16,32,synthetic example; grounded in WHO fact sheets
+21,The patient has low urine output and confusion.,confusion,SYMPTOM,37,46,synthetic example; grounded in WHO fact sheets
+22,"I was prescribed rifampicin, isoniazid, pyrazinamide and ethambutol for TB.",rifampicin,MEDICATION,17,27,synthetic example; grounded in WHO fact sheets
+22,"I was prescribed rifampicin, isoniazid, pyrazinamide and ethambutol for TB.",isoniazid,MEDICATION,29,38,synthetic example; grounded in WHO fact sheets
+22,"I was prescribed rifampicin, isoniazid, pyrazinamide and ethambutol for TB.",pyrazinamide,MEDICATION,40,52,synthetic example; grounded in WHO fact sheets
+22,"I was prescribed rifampicin, isoniazid, pyrazinamide and ethambutol for TB.",ethambutol,MEDICATION,57,67,synthetic example; grounded in WHO fact sheets
+22,"I was prescribed rifampicin, isoniazid, pyrazinamide and ethambutol for TB.",TB,DISEASE,72,74,synthetic example; grounded in WHO fact sheets
+23,I have tuberculosis with chest pain and weight loss.,tuberculosis,DISEASE,7,19,synthetic example; grounded in WHO fact sheets
+23,I have tuberculosis with chest pain and weight loss.,chest pain,SYMPTOM,25,35,synthetic example; grounded in WHO fact sheets
+23,I have tuberculosis with chest pain and weight loss.,weight loss,SYMPTOM,40,51,synthetic example; grounded in WHO fact sheets
+24,I am vomiting and have severe abdominal pain after fever improved.,vomiting,SYMPTOM,5,13,synthetic example; grounded in WHO fact sheets
+24,I am vomiting and have severe abdominal pain after fever improved.,severe abdominal pain,SYMPTOM,23,44,synthetic example; grounded in WHO fact sheets
+24,I am vomiting and have severe abdominal pain after fever improved.,fever,SYMPTOM,51,56,synthetic example; grounded in WHO fact sheets
+25,The child is unable to drink and looks very weak.,unable to drink,SYMPTOM,13,28,synthetic example; grounded in WHO fact sheets
+25,The child is unable to drink and looks very weak.,very weak,SYMPTOM,39,48,synthetic example; grounded in WHO fact sheets

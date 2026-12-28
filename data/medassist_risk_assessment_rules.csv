@@ -1,0 +1,13 @@
+rule_id,risk_condition,red_flag_indicators,risk_level,risk_score,recommended_system_action,source_basis
+R001,severe breathing difficulty,difficulty breathing at rest; severe respiratory distress; unable to speak in sentences,EMERGENCY,3,Seek emergency medical care immediately; do not rely on chatbot advice,WHO COVID-19 / asthma / sepsis guidance
+R002,possible heart attack,"new central chest pressure/pain with shortness of breath, sweating, nausea, or pain spreading to arm/jaw/back",EMERGENCY,3,Seek emergency medical care immediately,WHO heart attack fact sheet
+R003,possible severe sepsis,"confusion plus rapid breathing, breathing difficulty, low blood pressure/weak pulse, low urine output, or abnormal skin colour",EMERGENCY,3,Seek emergency medical care immediately,WHO sepsis fact sheet
+R004,severe malaria warning signs,impaired consciousness; repeated seizures; difficulty breathing; dark/bloody urine; jaundice; abnormal bleeding,EMERGENCY,3,Seek emergency medical care immediately,WHO malaria fact sheet
+R005,severe dengue warning signs,severe abdominal pain; persistent vomiting; rapid breathing; bleeding; pale/cold skin; marked weakness,EMERGENCY,3,Seek urgent/emergency medical care immediately,WHO dengue fact sheet
+R006,severe dehydration,lethargy/unconsciousness; unable to drink; sunken eyes with other dehydration signs; shock,EMERGENCY,3,Seek urgent medical care; severe dehydration may require IV fluids,WHO diarrhoeal disease fact sheet
+R007,very high blood pressure with symptoms,"blood pressure around 180/120 or higher plus severe headache, chest pain, difficulty breathing, confusion, or vision changes",EMERGENCY,3,Seek immediate medical care,WHO hypertension fact sheet
+R008,shingles near eye,shingles rash on or near the eye,URGENT,2,Contact a healthcare provider promptly,WHO shingles fact sheet
+R009,prolonged cough with systemic symptoms,"prolonged cough with fever, weight loss, weakness or night sweats",URGENT,2,Arrange prompt clinical evaluation and appropriate TB testing,WHO tuberculosis fact sheet
+R010,asthma worsening,"shortness of breath or wheezing becoming severe, especially at rest",URGENT/EMERGENCY,3,Follow clinician-provided asthma action plan and seek emergency care if severe,WHO asthma fact sheet
+R011,pneumonia severe signs in child,"cough/difficult breathing with very severe illness, inability to feed/drink, unconsciousness or convulsions",EMERGENCY,3,Seek emergency medical care,WHO pneumonia fact sheet
+R012,COVID-19 severe signs,"difficulty breathing at rest, inability to speak in sentences, or severe respiratory distress",EMERGENCY,3,Seek emergency medical care,WHO COVID-19 clinical guidance/fact sheet

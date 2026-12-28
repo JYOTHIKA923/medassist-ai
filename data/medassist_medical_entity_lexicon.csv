@@ -1,0 +1,36 @@
+canonical_entity,entity_type,aliases
+dengue,DISEASE,dengue fever|break-bone fever
+malaria,DISEASE,malaria
+tuberculosis,DISEASE,TB|tuberculosis
+diabetes,DISEASE,diabetes|diabetes mellitus
+hypertension,DISEASE,high blood pressure|hypertension
+heart attack,DISEASE,heart attack|myocardial infarction
+sepsis,DISEASE,sepsis
+asthma,DISEASE,asthma
+pneumonia,DISEASE,pneumonia
+diarrhoeal disease,DISEASE,diarrhoea|diarrhea|diarrhoeal disease|diarrheal disease
+COVID-19,DISEASE,COVID|COVID-19|coronavirus disease
+shingles,DISEASE,shingles|herpes zoster
+fever,SYMPTOM,fever|high temperature
+headache,SYMPTOM,headache|head pain
+chills,SYMPTOM,chills|shivering
+cough,SYMPTOM,cough|coughing
+shortness of breath,SYMPTOM,shortness of breath|difficulty breathing|breathlessness
+chest pain,SYMPTOM,chest pain|chest pressure|chest tightness
+wheezing,SYMPTOM,wheezing|wheeze
+vomiting,SYMPTOM,vomiting|throwing up
+diarrhoea,SYMPTOM,diarrhoea|diarrhea|loose stools
+confusion,SYMPTOM,confusion|confused
+fatigue,SYMPTOM,fatigue|tiredness|extreme tiredness
+rash,SYMPTOM,rash|skin rash
+dehydration,SYMPTOM,dehydration|dehydrated
+salbutamol,MEDICATION,salbutamol
+beclometasone,MEDICATION,beclometasone
+rifampicin,MEDICATION,rifampicin
+isoniazid,MEDICATION,isoniazid
+pyrazinamide,MEDICATION,pyrazinamide
+ethambutol,MEDICATION,ethambutol
+paracetamol,MEDICATION,paracetamol|acetaminophen
+ORS,MEDICATION,ORS|oral rehydration solution
+zinc,MEDICATION,zinc|zinc supplement
+amoxicillin,MEDICATION,amoxicillin

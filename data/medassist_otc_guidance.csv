@@ -1,0 +1,33 @@
+symptom,medicine,role,caution,avoid_if_symptom
+fever,Paracetamol,commonly used to lower fever and ease discomfort.,Do not combine it with other products that also contain paracetamol.,
+headache,Paracetamol,commonly used for mild to moderate headache.,Do not combine it with other products that also contain paracetamol.,
+headache,Ibuprofen,an anti-inflammatory painkiller also used for headache.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+body pain,Paracetamol,commonly used for aches and pains.,Do not combine it with other products that also contain paracetamol.,
+body pain,Ibuprofen,an anti-inflammatory painkiller used for muscle and joint pain.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+sore throat,Paracetamol,can ease throat pain and fever.,Do not combine it with other products that also contain paracetamol.,
+abdominal pain,Antacid (aluminium/magnesium hydroxide),may help if the pain feels like heartburn or indigestion.,It is not suitable for every cause of stomach pain.,
+abdominal pain,Drotaverine,an antispasmodic sometimes used for cramping pain.,Use only after pharmacist or clinician advice; severe or persistent stomach pain needs medical assessment.,
+nausea,ORS (oral rehydration salts),helps replace fluids and salts if you are vomiting or have loose stools.,Seek medical care if you cannot keep fluids down.,
+vomiting,ORS (oral rehydration salts),helps replace fluids and salts if you are vomiting or have loose stools.,Seek medical care if you cannot keep fluids down.,
+diarrhea,ORS (oral rehydration salts),helps replace fluids and salts lost in diarrhoea.,"Seek medical care for blood in stool, signs of dehydration or diarrhoea that persists.",
+diarrhea,Zinc supplement,recommended together with ORS for diarrhoea in children (WHO guidance).,Ask a clinician or pharmacist about use in children.,
+diarrhea,Loperamide,used for short-term relief of diarrhoea in adults.,"Not suitable with blood in stool or high fever, or for young children.",
+cough,Ambroxol,used for cough with thick mucus.,"A cough that lasts long, or comes with breathlessness or blood in sputum, needs medical assessment.",
+rash,Cetirizine,an antihistamine sometimes used for itching from allergy.,"It can cause drowsiness. A rash with fever, swelling of the face or lips, or breathing difficulty needs urgent care.",
+runny nose,Cetirizine,an antihistamine sometimes used for sneezing and a runny nose from allergy.,It can cause drowsiness.,
+runny nose,Chlorpheniramine,an older antihistamine used for allergy and cold symptoms.,It commonly causes drowsiness; do not drive if drowsy.,
+back pain,Paracetamol,commonly used for back pain.,Do not combine it with other products that also contain paracetamol.,
+back pain,Ibuprofen,an anti-inflammatory painkiller used for muscle and back pain.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+joint pain,Paracetamol,commonly used for joint pain.,Do not combine it with other products that also contain paracetamol.,
+joint pain,Ibuprofen,an anti-inflammatory painkiller used for joint pain.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+constipation,Bisacodyl,a stimulant laxative for short-term relief.,It is not for long-term daily use; severe abdominal pain or blood in stool needs medical assessment.,
+acidity,Antacid (aluminium/magnesium hydroxide),may give short-term relief of heartburn and indigestion.,"Chest pressure, sweating or breathlessness with burning needs urgent care.",
+acidity,Famotidine,an acid reducer sometimes used for reflux and acidity.,"Persistent symptoms, black stools, vomiting blood or weight loss need medical assessment.",
+leg pain,Paracetamol,commonly used for aches and pains.,Do not combine it with other products that also contain paracetamol.,
+leg pain,Ibuprofen,an anti-inflammatory painkiller used for muscle and joint pain.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+arm or hand pain,Paracetamol,commonly used for aches and pains.,Do not combine it with other products that also contain paracetamol.,
+arm or hand pain,Ibuprofen,an anti-inflammatory painkiller used for muscle and joint pain.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+neck or shoulder pain,Paracetamol,commonly used for aches and pains.,Do not combine it with other products that also contain paracetamol.,
+neck or shoulder pain,Ibuprofen,an anti-inflammatory painkiller used for muscle and joint pain.,"It can irritate the stomach, so ask a pharmacist first if you have ulcers, kidney problems or are pregnant.",abdominal pain
+toothache,Paracetamol,commonly used for tooth pain until you can see a dentist.,Do not combine it with other products that also contain paracetamol.,
+ear pain,Paracetamol,commonly used for ear pain.,Do not combine it with other products that also contain paracetamol.,

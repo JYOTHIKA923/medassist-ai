@@ -1,0 +1,14 @@
+# private chat history
+instance/
+*.sqlite3
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+.vscode/
+# large training datasets (one is over GitHub's 100 MB limit); the trained models are in models/
+data/Disease and symptoms dataset.csv
+data/converstional healthcare datasets.json
+data/healthcare_intent_train.csv

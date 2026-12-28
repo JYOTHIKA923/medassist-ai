@@ -1,0 +1,5 @@
+{
+  "data_signature": "Disease and symptoms dataset.csv:107093093|Symptom2Disease.csv:231053|converstional healthcare datasets.json:28599685|healthcare_intent_train.csv:14623714",
+  "intent_source": "healthcare_intent_train.csv",
+  "symptom_source": "Symptom2Disease.csv + Disease and symptoms dataset.csv"
+}
