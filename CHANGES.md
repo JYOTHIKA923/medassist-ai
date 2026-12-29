@@ -177,3 +177,7 @@ first-aid hints need a clinician's check.
 ## Version 8.4: GitHub Pages and "no fever"
 - The whole app can run on GitHub Pages without a server: Python runs inside the visitor's browser (Pyodide). See web/ and docs/.
 - "I don't have fever", "fever is gone", "ಜ್ವರ ಇಲ್ಲ" and "बुखार नहीं है" are accepted, and the symptom is removed from the conversation (app/services/denied.py).
+
+## Version 8.5: many users at the same time
+- `load_test.py` measures the reply time for 1 to 100 simultaneous users.
+- With 50 or more users some messages failed with "database is locked". The reply is now worked out before the database is used, and SQLite runs in WAL mode.

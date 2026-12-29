@@ -2,7 +2,7 @@ from pathlib import Path
 from flask import Flask
 from .services.engine import MedAssistEngine
 
-VERSION = "8.4"      # shown at the top right of the page, so you can see which copy is running
+VERSION = "8.5"      # shown at the top right of the page, so you can see which copy is running
 
 
 def create_app():

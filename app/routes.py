@@ -1,5 +1,5 @@
 from pathlib import Path
-import os, sqlite3, json, re, uuid
+import os, sqlite3, sys, json, re, uuid
 from datetime import datetime
 import pandas as pd
 from flask import Response, g, render_template, request, jsonify, send_file
@@ -13,10 +13,15 @@ ALLOWED = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".txt", ".csv"}
 def register_routes(app, engine):
     db_path = Path(app.instance_path) / "medassist_history.sqlite3"
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
+    several_users = sys.platform != "emscripten"      # on GitHub Pages the database is in the browser and has one user
     def connect():
-        con = sqlite3.connect(db_path)
+        con = sqlite3.connect(db_path, timeout=30)      # many users at once: wait for a turn instead of failing
         con.row_factory = sqlite3.Row
+        if several_users:
+            con.execute("PRAGMA synchronous=NORMAL")
         return con
+    if several_users:
+        connect().execute("PRAGMA journal_mode=WAL")      # reading and writing at the same time
     with connect() as con:
         con.execute("CREATE TABLE IF NOT EXISTS conversations (session_id TEXT PRIMARY KEY, title TEXT, created_at TEXT, updated_at TEXT)")
         con.execute("CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT, role TEXT, content TEXT, created_at TEXT)")
@@ -68,14 +73,18 @@ def register_routes(app, engine):
         language = str(data.get("language", "auto")).strip()
         session_id = re.sub(r"[^a-zA-Z0-9_-]", "", str(data.get("session_id", "default")))[:100] or "default"
         if not text: return jsonify({"error":"Please enter a message."}), 400
-        now = datetime.now().isoformat(timespec="seconds")
+        # Work out the reply first and write to the database afterwards, so that one user's message never makes others wait for
+        # the database (see load_test.py).
         with connect() as con:
-            exists = con.execute("SELECT session_id FROM conversations WHERE session_id=?", (session_id,)).fetchone()
+            exists = con.execute("SELECT 1 FROM conversations WHERE session_id=?", (session_id,)).fetchone()
             if exists and not owns(con, session_id):
                 return jsonify({"error": "This conversation belongs to another user. Please start a new chat."}), 403
-            if not exists:
-                con.execute("INSERT INTO conversations(session_id,title,created_at,updated_at,owner) VALUES(?,?,?,?,?)", (session_id, text[:70], now, now, g.user))
-            result = engine.chat(text, language, g.user + ":" + session_id)
+        result = engine.chat(text, language, g.user + ":" + session_id)
+        now = datetime.now().isoformat(timespec="seconds")
+        with connect() as con:
+            con.execute("INSERT OR IGNORE INTO conversations(session_id,title,created_at,updated_at,owner) VALUES(?,?,?,?,?)", (session_id, text[:70], now, now, g.user))
+            if not owns(con, session_id):
+                return jsonify({"error": "This conversation belongs to another user. Please start a new chat."}), 403
             con.execute("INSERT INTO messages(session_id,role,content,created_at) VALUES(?,?,?,?)", (session_id,"user",text,now))
             con.execute("INSERT INTO messages(session_id,role,content,created_at) VALUES(?,?,?,?)", (session_id,"assistant",str(result.get("response","")),now))
             con.execute("UPDATE conversations SET updated_at=? WHERE session_id=?", (now,session_id))

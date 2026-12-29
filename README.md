@@ -33,6 +33,7 @@ python verify_installation.py
 python test_medassist.py
 python test_emergency.py
 python evaluate_queries.py
+python load_test.py            # while python run.py is running in another terminal
 ```
 
 ## Datasets
