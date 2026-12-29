@@ -4,6 +4,7 @@ import difflib
 import pandas as pd
 from collections import defaultdict
 from .data_loader import load_any
+from .denied import Denied, denied_reply
 from .matcher import AliasIndex, normalize, is_negated
 from .emergency import EmergencyCard, drop_denied
 from .small_talk import small_talk, SMALL_TALK
@@ -212,6 +213,8 @@ class MedAssistEngine:
         self._alias_norm = {normalize(a): c for a, c in self.aliases}
         self.symptom_index = AliasIndex(self.aliases)
         self.disease_index = AliasIndex(self._disease_entries())
+        self.denied = Denied(list(self.aliases) + list(self._disease_entries())
+                             + [("ಮಧುಮೇಹ", "Diabetes"), ("मधुमेह", "Diabetes"), ("pain", "pain")])      # "no fever", see denied.py
         self.medicine_index = AliasIndex(self._pairs(self.medicines, "medicine", "aliases", include_name=True))
         # Previously unused datasets, now connected (see extras.py):
         self.otc = self._load_named("medassist_otc_guidance")
@@ -325,6 +328,7 @@ class MedAssistEngine:
         return t
 
     def _find_symptoms(self, text):
+        text = self.denied.split(text)[0]
         text = drop_denied(text)          # "no chest pain", "ಎದೆ ನೋವು ಇಲ್ಲ"
         low = str(text).lower()
         normalized = self._normalized(text)
@@ -591,6 +595,12 @@ class MedAssistEngine:
                 and self._is_followup(text) and not self._find_symptoms(text):
             lang = prev["language"]
         s = STRINGS[lang]
+        only_denial, denied = self.denied.only_denial(text)
+        for saved in (state.get("slots", {}), state.get("last", {})):        # "no fever" removes fever from what was told before
+            if saved.get("symptoms"):
+                saved["symptoms"] = [x for x in saved["symptoms"] if x not in denied and (denied or not only_denial)]
+        if only_denial:
+            return self._denial_answer(text, lang, session_id, denied)
         current_symptoms = self._find_symptoms(text)
         previous_slots = dict(state.get("slots", {}))
         if not previous_slots.get("symptoms"):        # "ok" or a question in between does not lose the symptoms
@@ -787,9 +797,27 @@ class MedAssistEngine:
             "summary": self.summary(session_id)
         }
 
+    def _denial_answer(self, text, lang, session_id, denied):
+        """Answer to a message that only says what the user does not have."""
+        state = self.sessions[session_id]
+        last = state.get("last", {})
+        left = last.get("symptoms") or []
+        def name(x):
+            if lang != "en":
+                return {"Diabetes": {"kn": "ಮಧುಮೇಹ", "hi": "मधुमेह"}, "pain": {"kn": "ನೋವು", "hi": "दर्द"}}.get(x, {}).get(lang) or self._local_name(x, lang)
+            return x.lower() if x.istitle() else x
+        response = denied_reply(lang, [name(x) for x in denied], [name(x) for x in left])
+        risk = assess_urgency("", [], [], False, [], "", False, lang, STRINGS[lang]["emergency"])
+        state["diseases"] = []
+        state["history"].append({"user": text, "assistant": response})
+        state["slots"] = {"language": lang, "intent": "conversation", "symptoms": left, "risk": risk["level"],
+                          "duration": last.get("duration", "") if left else "", "severity": last.get("severity", "") if left else ""}
+        return {"response": response, "language": lang, "intent": "conversation", "intent_confidence": None, "entities": [], "predictions": [],
+                "risk": risk, "entity_confidence": None, "emergency_card": None, "summary": self.summary(session_id)}
+
     def card_for_saved(self, user_text, reply):
         """Emergency card for a saved chat message, so it is still there when an old chat is reopened."""
-        if user_text.startswith("Uploaded file analysis:"):
+        if user_text.startswith("Uploaded file analysis:") or self.denied.only_denial(user_text)[0]:
             return None
         lang = next((k for k, v in STRINGS.items() if reply.startswith((v["emergency"], CRISIS_REPLY[k]))), None)
         diseases = [h["canonical"] for h in self.disease_index.find(user_text)] or (["Hypertension"] if reply in BP_REPLY.values() else [])
@@ -885,7 +913,7 @@ class MedAssistEngine:
                 with Image.open(path) as img:
                     text = self._ocr_image(img)
             except Exception as e:
-                ocr_missing = type(e).__name__ == "TesseractNotFoundError"      # the page then reads the photo itself, see camera.js
+                ocr_missing = type(e).__name__ in ("TesseractNotFoundError", "ModuleNotFoundError")      # the page then reads the photo itself, see camera.js
                 warning = "Could not OCR this image. Install Tesseract OCR for Windows, then restart the terminal. " + str(e)
         extracted = text.strip()[:20000]
         if not extracted:

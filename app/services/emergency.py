@@ -124,7 +124,7 @@ _KN = r"(?:ಉಸಿರಾಟದ ತೊಂದರೆ|ಉಸಿರಾಟದ ಸಮ
 _HI = r"(?:(?:सांस|साँस) लेने में (?:दिक्कत|कठिनाई|तकलीफ)|(?:सीने|छाती|दिल) में दर्द|(?:सांस|साँस) की दिक्कत|बेहोशी|दौरा|दिल का दौरा)"
 _DENIED = [re.compile(x, re.I) for x in (
     r"\b(?:no|without|never had|(?:don'?t|do not|does not|doesn'?t|did not|didn'?t) (?:have|feel)|not having|not getting|not feeling|no longer have)\s+"
-    r"(?:any |a |an |the )?(?:severe |serious |more )?(?:signs? of |(?:family )?history of )?" + _EN + r"(?:\s+(?:or|nor)\s+(?:any )?" + _EN + r")*",
+    r"(?:any |a |an |the )?(?:severe |serious |more )?(?:signs? of |(?:family )?history of )?" + _EN + r"(?:\s+(?:or|nor)\s+(?:any )?" + _EN + r")*(?!\s+(?:like (?:this|that)|this|that|so)\b)",
     r"\b(?:family )?history of (?:a )?" + _EN,
     r"\b(?:died|passed away|dead) (?:of|from|due to) (?:a )?" + _EN,
     r"\bhad (?:a |an )?(?:heart attack|stroke|seizure)s?\b[^.,;]{0,25}\b(?:years?|months?) (?:ago|back)",

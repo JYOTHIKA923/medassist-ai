@@ -39,9 +39,19 @@ python evaluate_queries.py
 
 The trained models are in `models/`. Three large training files are not in this repository: `Disease and symptoms dataset.csv`, `converstional healthcare datasets.json` and `healthcare_intent_train.csv`. The app works without them. To run `evaluate_models.py` or to train again, copy them into `data/`.
 
-## Deploy on Render
+## Live app on GitHub Pages
 
-`render.yaml` holds the settings. In Render choose **New > Blueprint** and select this repository. On the free plan the app sleeps when nobody uses it, and the chat history is cleared when it restarts. Text in photos is read inside the browser (Tesseract.js, in `app/static/ocr/`), because the server has no OCR program. Scanned PDFs are not read there.
+https://jyothika923.github.io/medassist-ai/
+
+There is no server. `docs/` holds the finished site, and the Python code runs inside the visitor's browser with [Pyodide](https://pyodide.org). Chats and uploaded files stay in that browser. The first visit downloads about 15 MB.
+
+After changing anything in `app/` or `data/`, build the site again and push:
+
+```bash
+python web/build_pages.py
+```
+
+In GitHub, **Settings > Pages** must use the branch `main` and the folder `/docs`. `render.yaml` and `wsgi.py` are only for running the app on a server such as Render instead.
 
 ## Team
 

@@ -52,6 +52,9 @@ def _words(text, roman=True):
 def severity(text, answer=True):
     """mild / moderate / severe / "". "not much" and "not severe" are mild. In a full message only clear words count, so
     "high fever" is not called severe."""
+    if re.match(r"\s*(?:is|are|will|can) (?:it|this|that|they)\b", str(text).lower()) \
+            or re.search(r"ಕಡಿಮೆ\S*ಿಲ್ಲ|ಕಡಿಮೆ\S*\s+ಇಲ್ಲ|कम नहीं", str(text)):          # "is this serious?", "not reducing" give no severity
+        return ""
     w = _words(text, roman=answer)
     if not answer:
         w = [x for x in w if x in ("not", "very", "so", "too", "severe", "severely", "unbearable", "intense", "terrible", "horrible", "worst", "mild", "slight", "slightly", "moderate")]

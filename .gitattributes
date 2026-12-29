@@ -2,3 +2,4 @@
 *.joblib binary
 *.ttf binary
 app/static/ocr/** -text
+docs/** -text

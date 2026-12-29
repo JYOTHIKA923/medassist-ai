@@ -1,21 +1,124 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedAssist AI</title>
-<style>
-body{font-family:Arial,sans-serif;background:#0b1425;color:#eaf0ff;text-align:center;padding:60px 20px;line-height:1.6}
-a{display:inline-block;margin:10px;padding:14px 24px;border-radius:10px;background:#2d6cdf;color:#fff;text-decoration:none}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MedAssist AI · Chat</title>
+    <link rel="stylesheet" href="static/style.css?v=8.4">
 </head>
-<body>
-<h1>MedAssist AI</h1>
-<p>Health information chatbot in English, Kannada and Hindi</p>
-<a href="https://medassist-ai-eefj.onrender.com/">Open the app</a>
-<a href="https://github.com/JYOTHIKA923/medassist-ai">View the code</a>
-<p>The app may take about a minute to start.</p>
-<p>General information only. In an emergency in India, call 112 or 108.</p>
-<p>Jyothika G. S., K. H. Tanushree, Poshika A., Sneha<br>RV Institute of Technology and Management, Bengaluru</p>
+
+<body class="chat-page">
+<header>
+    <div>
+        <h1 data-i18n="appTitle">MedAssist AI</h1>
+        <p data-i18n="tagline">
+            Multilingual • Explainable • Offline-first healthcare assistance
+        </p>
+    </div>
+
+    <div class="home-language-setting">
+        <label for="language" data-i18n="languageLabel">Language</label>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+    </div>
+
+    <div class="header-actions">
+        <a class="nav-button" href="library.html" data-i18n="healthLibrary">
+            📚 Health Library
+        </a>
+        <div class="status">Version 8.4</div>
+        <div class="status" id="status">Loading...</div>
+    </div>
+</header>
+
+<main class="layout">
+    <nav class="sidebar">
+        <button class="send" onclick="newChat()" data-i18n="newChat">
+            ＋ New chat
+        </button>
+
+        <h2 data-i18n="historyTitle">Chat history</h2>
+        <div id="historyList" class="history-list"></div>
+
+        <p class="hint" data-i18n="historyHint">
+            Your previous conversations are saved locally by this application.
+        </p>
+    </nav>
+
+    <section class="chat-card">
+        <div class="toolbar">
+            <button onclick="startVoice()" data-i18n="voice">🎤 Voice</button>
+            <button onclick="speakLast()" data-i18n="speak">🔊 Speak</button>
+            <button onclick="downloadSummary()" data-i18n="downloadPDF">
+                ⬇ Download chat PDF
+            </button>
+            <button onclick="clearChat()" data-i18n="clear">Clear</button>
+        </div>
+
+        <div id="chat"></div>
+
+        <div class="input-row">
+            <textarea id="message" rows="2"
+                data-i18n-placeholder="messagePlaceholder"
+                placeholder="Describe your health concern..."></textarea>
+            <button class="send" onclick="sendMessage()" data-i18n="send">
+                Send
+            </button>
+        </div>
+
+        <div class="upload">
+            <label data-i18n="uploadLabel">📎 Upload report/photo</label>
+            <input id="file" type="file"
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv">
+
+            <button onclick="uploadFile()" data-i18n="analyzeFile">
+                Analyze file
+            </button>
+
+            <span class="camera-label" data-i18n="takePhoto">📷 Take photo</span>
+            <input id="cameraFile" type="file" accept="image/*"
+                capture="environment" hidden onchange="uploadCameraPhoto()">
+
+            <button onclick="openCamera()"
+                data-i18n="openCamera">Open camera</button>
+        </div>
+
+        <p class="hint" data-i18n="cameraHint">
+            Allow the camera when the browser asks. Hold the report flat in good light. English printed text works best.
+        </p>
+    </section>
+
+    <aside>
+        <div class="panel">
+            <h2 data-i18n="analysisTitle">AI Analysis</h2>
+            <div id="analysis"></div>
+        </div>
+
+        <div class="panel">
+            <h2 data-i18n="summaryTitle">Conversation Summary</h2>
+            <div id="summary"></div>
+        </div>
+
+        <div class="panel safety">
+            <h2 data-i18n="safetyTitle">⚠ Safety</h2>
+            <p data-i18n="safetyNote1">
+                AI confidence is not the probability that you have a disease.
+            </p>
+            <p data-i18n="safetyNote2">
+                This prototype does not diagnose or prescribe.
+                Emergency symptoms require professional/emergency care.
+            </p>
+        </div>
+    </aside>
+</main>
+
+<script src="pages.js?v=8.4"></script>
+<script src="static/emergency.js?v=8.4"></script>
+<script src="static/camera.js?v=8.4"></script>
+<script src="static/app.js?v=8.4"></script>
 </body>
 </html>

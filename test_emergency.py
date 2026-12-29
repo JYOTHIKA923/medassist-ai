@@ -242,5 +242,27 @@ if __name__ == "__main__":
     check("own PDF works", pdf.mimetype == "application/pdf" and pdf.data[:4] == b"%PDF")
     check("QR code", b"<svg" in asha.get("/api/qr/112").data and asha.get("/api/qr/abc").status_code == 400)
     asha.delete("/api/history/test-asha"); ravi.delete("/api/history/test-ravi")
+    # "I don't have fever": accepted, and removed from what was told before
+    def talk(*messages, language="en"):
+        talk.n += 1
+        for m in messages:
+            r = asha.post("/api/chat", json={"message": m, "language": language, "session_id": f"denied-{talk.n}"}).get_json()
+        return r
+    talk.n = 0
+    for lang, words in {"en": ["i don't have fever", "no fever", "I am not having fever", "never had fever", "fever is gone now", "no fever, no cough", "i dont have fevr",
+                               "not fever", "no chest pain", "I do not have diabetes", "I don't have any symptoms", "no pain"],
+                        "kn": ["ನನಗೆ ಜ್ವರ ಇಲ್ಲ", "jwara illa", "ನನಗೆ ಮಧುಮೇಹ ಇಲ್ಲ", "ಎದೆ ನೋವು ಇಲ್ಲ"], "hi": ["मुझे बुखार नहीं है", "bukhar nahi hai", "कोई लक्षण नहीं है"]}.items():
+        for m in words:
+            r = talk("fever", m, language=lang)
+            check("denied: " + m, r["risk"]["level"] == "NOT_ASSESSED" and r["emergency_card"] is None and r["response"].startswith(("Okay, noted", "Good to hear", "ಸರಿ", "ನಿಮಗೆ", "ठीक है", "अच्छी")), r["response"][:60])
+    check("denied symptom is forgotten", talk("fever and cough", "no fever", "tablets for this?")["summary"]["symptoms"] == ["cough"])
+    for m, want in {"no fever but cough": ["cough"], "fever is not going away": ["fever"], "no relief from fever": ["fever"], "fever gone up to 103": ["fever"],
+                    "fever has not gone": ["fever"], "ಜ್ವರ ಕಡಿಮೆಯಾಗುತ್ತಿಲ್ಲ": ["fever"], "बुखार नहीं जा रहा": ["fever"], "no appetite": ["loss of appetite"]}.items():
+        check("still a symptom: " + m, talk(m)["summary"]["symptoms"] == want)
+    for m in ("chest pain is gone now", "I have never had chest pain like this", "no fever but chest pain", "he is not breathing", "no breathing"):
+        check("still an emergency: " + m, talk(m)["risk"]["level"] == "EMERGENCY")
+    check("a question is not a severity", "severe" not in talk("cough", "is this serious?")["response"].split("General")[0])
+    for i in range(1, talk.n + 1):
+        asha.delete(f"/api/history/denied-{i}")
     print("\nFAILED:", fails)
     raise SystemExit(1 if fails else 0)

@@ -173,3 +173,7 @@ first-aid hints need a clinician's check.
 ## Version 8.2: camera and photo reading
 - "Open camera" opens the webcam in a window on a computer (take, check, take again, use). A phone still opens its own camera app.
 - When the server has no Tesseract, the browser reads the photo (Tesseract.js, included in app/static/ocr). Large photos are made smaller first.
+
+## Version 8.4: GitHub Pages and "no fever"
+- The whole app can run on GitHub Pages without a server: Python runs inside the visitor's browser (Pyodide). See web/ and docs/.
+- "I don't have fever", "fever is gone", "ಜ್ವರ ಇಲ್ಲ" and "बुखार नहीं है" are accepted, and the symptom is removed from the conversation (app/services/denied.py).

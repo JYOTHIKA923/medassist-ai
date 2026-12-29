@@ -39,8 +39,7 @@ def _markup(line):
                    for x in re.split(r"(\*\*.+?\*\*)", line))
 
 
-def build_chat_pdf(title, rows, font_dir):
-    import pymupdf
+def chat_html(title, rows):
     everything = " ".join(str(r["content"] or "") for r in rows)
     lang = "kn" if re.search("[\u0c80-\u0cff]", everything) else "hi" if re.search("[\u0900-\u097f]", everything) else "en"
     t = LABELS[lang]
@@ -60,7 +59,12 @@ def build_chat_pdf(title, rows, font_dir):
             else:
                 html.append(f"<p>{_markup(line)}</p>")
     html.append(f"<h2>{_markup(t['safety_title'])}</h2><p>{_markup(t['safety'])}</p>")
-    story = pymupdf.Story("".join(html), user_css=CSS, archive=pymupdf.Archive(str(font_dir)))
+    return "".join(html)
+
+
+def build_chat_pdf(title, rows, font_dir):
+    import pymupdf
+    story = pymupdf.Story(chat_html(title, rows), user_css=CSS, archive=pymupdf.Archive(str(font_dir)))
     out, page = BytesIO(), pymupdf.paper_rect("a4")
     writer, more = pymupdf.DocumentWriter(out), 1
     while more:

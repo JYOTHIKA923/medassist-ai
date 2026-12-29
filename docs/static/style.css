@@ -1,0 +1,120 @@
+@font-face{font-family:MedAssistKannada;src:url("/static/fonts/NotoSansKannada-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:MedAssistDevanagari;src:url("/static/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");font-display:swap}
+:lang(kn),[lang="kn"]{font-family:MedAssistKannada,"Noto Sans Kannada","Nirmala UI",sans-serif}
+:lang(hi),[lang="hi"]{font-family:MedAssistDevanagari,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b1220;color:#eaf0ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#111c35);min-height:100vh}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26334f;background:#0d172a}
+h1{margin:0;font-size:30px}header p{margin:6px 0 0;color:#aab7d1}.status{padding:9px 12px;border:1px solid #2d3e60;border-radius:20px;font-size:13px;color:#9de0bd}
+.layout{max-width:1250px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:1.5fr .8fr;gap:20px}
+.chat-card,.panel{background:#121d32;border:1px solid #293957;border-radius:18px;box-shadow:0 15px 45px #0004}
+.chat-card{min-height:720px;display:flex;flex-direction:column;padding:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button,select{background:#1c2b46;color:#eef4ff;border:1px solid #3a4d70;border-radius:10px;padding:10px 13px;cursor:pointer}
+button:hover{filter:brightness(1.15)}.send{background:#2d6cdf;border:0;min-width:90px}
+#chat{flex:1;overflow:auto;padding:20px 5px}.msg{max-width:82%;padding:13px 15px;border-radius:15px;margin:10px 0;line-height:1.5;white-space:pre-wrap}
+.user{margin-left:auto;background:#2354a5}.bot{background:#1a2942;border:1px solid #304260}
+.input-row{display:flex;gap:10px;margin-top:12px}textarea{flex:1;resize:vertical;background:#0b1425;color:white;border:1px solid #334667;border-radius:12px;padding:12px;font:inherit}
+.upload{display:flex;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #293957;flex-wrap:wrap}
+.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:18px;margin-top:0}.safety{border-color:#6b4a32;color:#ffd9a8}
+.metric{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #263650}
+.high{color:#ff8e8e}.low{color:#9de0bd}.medium{color:#ffd27a}
+pre{white-space:pre-wrap;color:#cbd6eb;font-size:13px}
+.entity{display:inline-block;padding:4px 7px;border-radius:8px;background:#223654;margin:3px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.chat-card{min-height:600px}}
+
+.sidebar{background:#121d32;border:1px solid #293957;border-radius:18px;padding:14px;min-width:0;max-height:80vh;overflow:auto}.sidebar h2{font-size:17px}.sidebar input{width:100%;padding:10px;background:#0b1425;color:#fff;border:1px solid #334667;border-radius:9px;margin:6px 0}.history-list{display:flex;flex-direction:column;gap:6px}.history-item{width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.library-entry{white-space:pre-wrap;font-size:13px;line-height:1.5;padding:8px;color:#dce6f7}details{border:1px solid #304260;border-radius:8px;padding:8px;margin:7px 0}summary{cursor:pointer;font-weight:600}.camera-label{padding:8px}.hint{font-size:12px;color:#aab7d1}.layout{grid-template-columns:.75fr 1.5fr .8fr}@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{max-height:none}.chat-card{min-height:500px}}
+
+/* Separate health library page and navigation */
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.nav-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#214f91;color:#f2f6ff;border:1px solid #4774b7;border-radius:11px;padding:11px 15px;text-decoration:none;font-weight:650}.nav-button:hover{filter:brightness(1.15)}
+.layout{grid-template-columns:.75fr 1.5fr .8fr}.library-page{max-width:1180px;margin:28px auto;padding:0 20px 35px}.library-hero{padding:24px}.library-hero h2{margin-top:0}.library-hero>p{color:#bdc9df;line-height:1.55}.library-search-row{display:flex;gap:10px;margin:20px 0 10px}.library-search-row input{flex:1;min-width:0;background:#0b1425;color:#fff;border:1px solid #334667;border-radius:11px;padding:13px 14px;font:inherit}.library-results{margin-top:26px}.library-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.library-results-heading h2{font-size:22px}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.library-card{background:#121d32;border:1px solid #293957;border-radius:16px;padding:19px;box-shadow:0 12px 30px #0002;min-width:0}.library-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid #293957}.library-card-top h2{margin:0;font-size:20px;overflow-wrap:anywhere}.category-pill{font-size:11px;background:#223b60;border:1px solid #355680;color:#cfe1ff;padding:5px 8px;border-radius:99px;white-space:nowrap}.library-field{margin-top:13px}.library-field h3{font-size:13px;color:#9fc2ff;margin:0 0 5px}.library-field p{margin:0;color:#d3deef;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.source-line{font-size:12px;color:#93a8c9;border-top:1px solid #293957;padding-top:11px;margin:15px 0 0;overflow-wrap:anywhere}.empty-state{grid-column:1/-1;text-align:center;padding:35px 18px;border:1px dashed #3a4d70;border-radius:15px;color:#cbd6eb}.empty-state h3{margin-top:0}.library-bottom{display:flex;justify-content:center;margin:28px 0 5px}.hint{font-size:12px;color:#aab7d1;line-height:1.5}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{max-height:none}.chat-card{min-height:500px}.library-grid{grid-template-columns:1fr}}
+@media(max-width:600px){header{align-items:flex-start;gap:16px;flex-direction:column}.header-actions{justify-content:flex-start}.library-search-row{flex-wrap:wrap}.library-search-row input{flex-basis:100%}.library-page{padding:0 12px 25px}.library-card{padding:15px}.library-card-top{flex-direction:column}.library-results-heading{align-items:flex-start;flex-direction:column;gap:0}}
+
+.home-language-setting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px;
+}
+
+.home-language-setting label {
+    font-weight: 600;
+}
+
+.home-language-setting select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    color: #222;
+    font-size: 14px;
+}
+
+/* Chat page: on desktop the page itself never scrolls. Messages scroll inside the chat card and the
+   input box stays in place (like ChatGPT / Claude). The side panels scroll on their own. */
+.chat-page #chat{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.chat-page .chat-card>.toolbar,.chat-page .chat-card>.input-row,.chat-page .chat-card>.upload,.chat-page .chat-card>.hint{flex:0 0 auto}
+.chat-page .toolbar{gap:6px}
+.chat-page .upload{gap:8px;flex-wrap:wrap}
+.chat-page textarea{resize:none}
+@media(min-width:1051px){
+  body.chat-page{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .chat-page header{flex:0 0 auto;padding:10px 5%;flex-direction:row;align-items:center}
+  .chat-page header h1{margin:0;font-size:26px}
+  .chat-page header p{margin:2px 0 0;font-size:14px}
+  .chat-page .layout{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;margin:12px auto;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .chat-page .chat-card{height:auto;min-height:0;overflow:hidden;padding:14px}
+  .chat-page .sidebar,.chat-page .layout>aside{min-height:0;max-height:none;overflow-y:auto}
+}
+@media(max-width:1050px){.chat-page .chat-card{height:80vh;height:80dvh;min-height:440px;overflow:hidden}}
+@media(max-height:900px){.chat-page .chat-card>.hint{display:none}}
+
+/* Emergency card: tap-to-call numbers and nearby hospitals */
+.emergency-card{max-width:94%;margin:10px 0;padding:14px;border:1px solid #ff6b6b;border-radius:15px;background:#2a1720;line-height:1.5}
+.emergency-card.info{border-color:#6b4a32;background:#17223a}
+.emergency-card h3{margin:0 0 10px;font-size:17px;color:#ff9d9d}
+.emergency-card.info h3{color:#ffd9a8}
+.emergency-card h4{margin:14px 0 4px;font-size:15px}
+.emg-note{margin:10px 0;font-size:14px;color:#dfe7f7}
+.emg-warn{color:#ffd27a}
+.emg-calls{display:flex;flex-wrap:wrap;gap:8px}
+.emg-call{flex:1 1 130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:11px 13px;border-radius:11px;background:#c62828;color:#fff;text-decoration:none}
+.emg-call b{font-size:18px}.emg-call span{font-size:13px}
+.emg-call:hover,.emg-small:hover{filter:brightness(1.15)}
+.emg-find{background:#2d6cdf;border:0;font-weight:650;min-height:44px;margin-top:10px}
+.emg-find:disabled{opacity:.6;cursor:wait}
+.emg-hospital{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #4a3040}
+.emergency-card.info .emg-hospital{border-color:#304260}
+.emg-info{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.emg-info span{font-size:13px;color:#cbd6eb}.emg-info .emg-tag{color:#9de0bd}
+.emg-links{display:flex;gap:6px}
+.emg-small{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;background:#1f4d92;color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+.emg-red{background:#c62828}
+@media(max-width:600px){.emg-calls{gap:6px}.emg-call{flex:1 1 84px;padding:10px 5px;justify-content:flex-start}.emg-call b{font-size:16px}.emg-call span{font-size:11px;line-height:1.35}}
+
+/* Analysis panel: the three urgency statuses, the current one lit */
+.chat-page{color-scheme:dark}
+.status-title{margin:0 0 8px;font-weight:650}
+.status-steps{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.status-step{padding:8px 11px;border:1px solid #304260;border-radius:9px;font-size:14px;color:#8fa0bf}
+.status-step.on{font-weight:700;color:#fff}
+.status-step.on::before{content:"● "}
+.status-step.not_assessed.on{background:#1f4d92;border-color:#4774b7}
+.status-step.assessment_needed.on{background:#7a5200;border-color:#d79a2b}
+.status-step.emergency.on{background:#c62828;border-color:#ff6b6b}
+.status-if{margin:0 0 10px;padding:9px 11px;border:1px solid #6b4a32;border-radius:9px;font-size:13px;color:#ffd9a8}
+.status-if ul{margin:5px 0 0;padding-left:18px}
+.metric{gap:12px}.metric b{text-align:right;overflow-wrap:anywhere}
+.history-row{display:flex;gap:5px}.history-row .history-item{flex:1;min-width:0}.history-delete{padding:0 10px}
+/* Call window on a computer */
+.call-window{width:min(400px,92vw);padding:20px;border:1px solid #ff6b6b;border-radius:16px;background:#121d32;color:#eaf0ff;text-align:center}
+.call-window::backdrop{background:#000a}
+.call-window h3{margin:0 0 12px}.call-window p{margin:8px 0;font-size:14px;line-height:1.5}
+.call-qr{width:180px;height:180px;border-radius:8px;background:#fff}
+.call-number{font-size:34px;font-weight:750;margin:2px 0 12px;overflow-wrap:anywhere}
+.call-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.emg-signs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.emg-signs button{border-color:#d79a2b;background:#33270f;color:#ffe2b0;text-align:left}
+.camera-window{width:min(720px,94vw)}.camera-window video,.camera-window canvas{width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:#000;margin:8px 0}
+.camera-window [hidden]{display:none}
+.start-bar{position:sticky;top:0;z-index:5;padding:10px 16px;background:#1d4b91;color:#fff;text-align:center;font-size:14px;line-height:1.6}.start-bar.failed{background:#8b1e1e}.start-bar a{color:#fff;font-weight:700;margin-left:8px}
